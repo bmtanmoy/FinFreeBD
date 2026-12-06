@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinFreeBD</title>
+    <link rel="stylesheet" href="./styel.css">
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <h1>FinFree<span>BD</span></h1>
+        <p>Track your money. Grow it. Get financially free.</p>
+    </header>
+
+    <!-- ===== TAB NAV ===== -->
+    <nav class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="tracker">Expense Tracker</button>
+        <button class="tab-btn" data-tab="sip">SIP Calculator</button>
+        <button class="tab-btn" data-tab="swp">SWP Calculator</button>
+        <button class="tab-btn" data-tab="freedom">Freedom Planner</button>
+        <button class="tab-btn" data-tab="invest">Where to Invest</button>
+    </nav>
+
+    <!-- ===== MIDDLE PART ===== -->
+    <div class="main-bg">
+        <main class="container">
+
+            <!-- ===== 1. EXPENSE TRACKER ===== -->
+            <section id="tab-tracker" class="panel active">
+                <h2>Monthly Expense Tracker</h2>
+                <p class="hint">Enter this month's income and expenses (in BDT). See where your money goes.</p>
+
+                <form id="trackerForm" class="form-grid">
+                    <label>Monthly Income / Salary
+                        <input type="number" id="t-income" min="0" placeholder="e.g. 40000" required>
+                    </label>
+                    <label>Total Savings You Already Have
+                        <input type="number" id="t-saved" min="0" placeholder="e.g. 50000">
+                    </label>
+                    <label>Rent / Housing
+                        <input type="number" id="exp-rent" min="0" placeholder="0">
+                    </label>
+                    <label>Food &amp; Groceries
+                        <input type="number" id="exp-food" min="0" placeholder="0">
+                    </label>
+                    <label>Transport
+                        <input type="number" id="exp-transport" min="0" placeholder="0">
+                    </label>
+                    <label>Bills (Electric, Gas, Net, Phone)
+                        <input type="number" id="exp-bills" min="0" placeholder="0">
+                    </label>
+                    <label>Education
+                        <input type="number" id="exp-education" min="0" placeholder="0">
+                    </label>
+                    <label>Health
+                        <input type="number" id="exp-health" min="0" placeholder="0">
+                    </label>
+                    <label>Loan / EMI
+                        <input type="number" id="exp-loan" min="0" placeholder="0">
+                    </label>
+                    <label>Shopping &amp; Fun
+                        <input type="number" id="exp-shopping" min="0" placeholder="0">
+                    </label>
+                    <label>Other
+                        <input type="number" id="exp-other" min="0" placeholder="0">
+                    </label>
+                    <button type="submit" class="btn full">Analyze My Month</button>
+                </form>
+
+                <div id="trackerResult" class="result hidden">
+                    <div class="cards" id="trackerCards"></div>
+                    <div class="chart-box"><canvas id="expenseChart"></canvas></div>
+                    <h3>Your Guideline</h3>
+                    <ul class="guide-list" id="trackerGuide"></ul>
+                </div>
+            </section>
+
+            <!-- ===== 2. SIP CALCULATOR ===== -->
+            <section id="tab-sip" class="panel">
+                <h2>SIP Calculator</h2>
+                <p class="hint">Invest a fixed amount every month and see how it grows.</p>
+
+                <form id="sipForm" class="form-grid">
+                    <label>Monthly Investment
+                        <input type="number" id="s-monthly" min="1" value="5000" required>
+                    </label>
+                    <label>Expected Return (% per year)
+                        <input type="number" id="s-rate" min="0" step="0.1" value="12" required>
+                    </label>
+                    <label>Time Period (years)
+                        <input type="number" id="s-years" min="1" max="60" value="15" required>
+                    </label>
+                    <label>Yearly Step-up (% increase)
+                        <input type="number" id="s-step" min="0" step="0.1" value="10">
+                    </label>
+                    <button type="submit" class="btn full">Calculate SIP</button>
+                </form>
+
+                <div id="sipResult" class="result hidden">
+                    <div class="cards" id="sipCards"></div>
+                    <div class="chart-box"><canvas id="sipChart"></canvas></div>
+                </div>
+            </section>
+
+            <!-- ===== 3. SWP CALCULATOR ===== -->
+            <section id="tab-swp" class="panel">
+                <h2>SWP Calculator</h2>
+                <p class="hint">Withdraw a fixed amount every month from your investment. See how long it lasts.</p>
+
+                <form id="swpForm" class="form-grid">
+                    <label>Total Investment (Corpus)
+                        <input type="number" id="w-corpus" min="1" value="5000000" required>
+                    </label>
+                    <label>Monthly Withdrawal
+                        <input type="number" id="w-withdraw" min="1" value="30000" required>
+                    </label>
+                    <label>Expected Return (% per year)
+                        <input type="number" id="w-rate" min="0" step="0.1" value="9" required>
+                    </label>
+                    <label>Time Period (years)
+                        <input type="number" id="w-years" min="1" max="60" value="25" required>
+                    </label>
+                    <button type="submit" class="btn full">Calculate SWP</button>
+                </form>
+
+                <div id="swpResult" class="result hidden">
+                    <div class="cards" id="swpCards"></div>
+                    <div class="chart-box"><canvas id="swpChart"></canvas></div>
+                </div>
+            </section>
+
+            <!-- ===== 4. FINANCIAL FREEDOM PLANNER ===== -->
+            <section id="tab-freedom" class="panel">
+                <h2>Financial Freedom Planner</h2>
+                <p class="hint">Give your details. We show how much you need, how many years it takes, and what to do.
+                </p>
+
+                <form id="freedomForm" class="form-grid">
+                    <label>Your Age
+                        <input type="number" id="f-age" min="10" max="80" value="21" required>
+                    </label>
+                    <label>Monthly Income
+                        <input type="number" id="f-income" min="0" value="40000" required>
+                    </label>
+                    <label>Monthly Expense (needed to live)
+                        <input type="number" id="f-expense" min="1" value="25000" required>
+                    </label>
+                    <label>Current Savings / Investments
+                        <input type="number" id="f-current" min="0" value="50000">
+                    </label>
+                    <label>Monthly Amount You Can Invest
+                        <input type="number" id="f-saving" min="0" value="10000" required>
+                    </label>
+                    <label>Expected Return (% per year)
+                        <input type="number" id="f-return" min="0" step="0.1" value="12" required>
+                    </label>
+                    <label>Inflation (% per year)
+                        <input type="number" id="f-inflation" min="0" step="0.1" value="8" required>
+                    </label>
+                    <label>Safe Withdrawal Rate (% per year)
+                        <input type="number" id="f-swr" min="1" max="10" step="0.1" value="4" required>
+                    </label>
+                    <button type="submit" class="btn full">Show My Freedom Plan</button>
+                </form>
+
+                <div id="freedomResult" class="result hidden">
+                    <div class="cards" id="freedomCards"></div>
+                    <div class="chart-box"><canvas id="freedomChart"></canvas></div>
+                    <h3>Your Roadmap</h3>
+                    <ol class="guide-list numbered" id="freedomGuide"></ol>
+                </div>
+            </section>
+
+            <!-- ===== 5. WHERE TO INVEST ===== -->
+            <section id="tab-invest" class="panel">
+                <h2>Where to Invest in Bangladesh</h2>
+                <p class="hint">Rates change often. Always check the current rate from the official source before
+                    investing.
+                </p>
+
+                <div class="invest-grid">
+
+                    <article class="invest-card">
+                        <span class="badge low">Low Risk</span>
+                        <h3>Sanchayapatra (Savings Certificates)</h3>
+                        <p>Government-backed fixed return. Good for the safe part of your money.</p>
+                        <p class="meta">Return: fixed, set by government (check current rate)</p>
+                        <a href="https://nsd.gov.bd" target="_blank" rel="noopener">National Savings Directorate
+                            &rarr;</a>
+                    </article>
+
+                    <article class="invest-card">
+                        <span class="badge low">Low Risk</span>
+                        <h3>DPS (Deposit Pension Scheme)</h3>
+                        <p>Save a fixed amount monthly in a bank. Best for building discipline and your emergency fund.
+                        </p>
+                        <p class="meta">Return: fixed by your bank</p>
+                        <a href="https://www.bb.org.bd" target="_blank" rel="noopener">Bangladesh Bank &rarr;</a>
+                    </article>
+
+                    <article class="invest-card">
+                        <span class="badge low">Low Risk</span>
+                        <h3>FDR (Fixed Deposit)</h3>
+                        <p>Lock a lump sum for a fixed period and earn fixed interest. Keep emergency money here.</p>
+                        <p class="meta">Return: fixed by your bank</p>
+                        <a href="https://www.bb.org.bd" target="_blank" rel="noopener">Bangladesh Bank &rarr;</a>
+                    </article>
+
+                    <article class="invest-card">
+                        <span class="badge low">Low Risk</span>
+                        <h3>Government Treasury Bonds / Bills</h3>
+                        <p>Lend to the government for a fixed period. Good for a long-term safe portion.</p>
+                        <p class="meta">Return: set at auction</p>
+                        <a href="https://www.bb.org.bd" target="_blank" rel="noopener">Bangladesh Bank &rarr;</a>
+                    </article>
+
+                    <article class="invest-card">
+                        <span class="badge mid">Medium Risk</span>
+                        <h3>Mutual Funds</h3>
+                        <p>Professionals manage a mix of stocks for you. A good start for beginners who want growth.</p>
+                        <p class="meta">Return: market-linked, not guaranteed</p>
+                        <a href="https://sec.gov.bd" target="_blank" rel="noopener">BSEC (regulator) &rarr;</a>
+                    </article>
+
+                    <article class="invest-card">
+                        <span class="badge high">Higher Risk</span>
+                        <h3>Stocks (DSE / CSE)</h3>
+                        <p>Own part of companies. Highest growth potential, but prices go up and down. Learn first,
+                            invest
+                            long-term.</p>
+                        <p class="meta">Return: market-linked, not guaranteed</p>
+                        <a href="https://www.dsebd.org" target="_blank" rel="noopener">Dhaka Stock Exchange &rarr;</a>
+                    </article>
+
+                    <article class="invest-card">
+                        <span class="badge mid">Medium Risk</span>
+                        <h3>Gold</h3>
+                        <p>Protects against inflation. Keep a small portion (about 5-15%) of your total money.</p>
+                        <p class="meta">Return: follows gold price</p>
+                        <a href="https://www.bajus.org" target="_blank" rel="noopener">BAJUS (gold price) &rarr;</a>
+                    </article>
+
+                    <article class="invest-card">
+                        <span class="badge high">Higher Risk</span>
+                        <h3>Your Skill / Own Business</h3>
+                        <p>Best way to raise income. Higher income means bigger monthly investment, which is the fastest
+                            path to freedom.</p>
+                        <p class="meta">Return: depends on you</p>
+                    </article>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>FinFreeBD is for education only. It is not financial advice. Returns are not guaranteed.</p>
+    </footer>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./app.js"></script>
+</body>
+
+</html>
